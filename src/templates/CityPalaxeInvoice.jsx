@@ -1,6 +1,5 @@
 import React from 'react';
 import { shopConfig } from '../config/shop';
-import logoImg from '../assets/city_palace_logo_cropped.jpeg';
 
 const CityPalaxeInvoice = React.forwardRef(({ order }, ref) => {
   if (!order) return null;
@@ -36,17 +35,23 @@ const CityPalaxeInvoice = React.forwardRef(({ order }, ref) => {
       
       <div style={{ border: '2px solid #1e3a8a' }}>
         {/* Header Info */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '15px 15px 10px', backgroundColor: '#ffffff', color: '#1e3a8a', borderBottom: '1px solid #e2e8f0' }}>
-          <div style={{ fontWeight: 'bold', flex: 1, whiteSpace: 'nowrap' }}>{shopConfig.name_1 || ''} : {shopConfig.phone_1 || ''}</div>
-          <div style={{ flex: 2, display: 'flex', justifyContent: 'center' }}>
-            <img src={logoImg} alt="City Palace Logo" style={{ width: '250px', height: 'auto', maxHeight: '90px', objectFit: 'contain' }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: shopConfig.logo ? 'flex-start' : 'center', padding: shopConfig.logo ? '15px 15px 10px' : '10px 15px', backgroundColor: shopConfig.logo ? '#ffffff' : '#f0f4f8', color: '#1e3a8a', borderBottom: '1px solid #e2e8f0' }}>
+          <div style={{ fontWeight: 'bold', flex: 1, whiteSpace: 'nowrap' }}>
+            {shopConfig.name_1 && shopConfig.phone_1 ? `${shopConfig.name_1} : ${shopConfig.phone_1}` : (shopConfig.phone_1 || shopConfig.name_1 || '')}
           </div>
-          <div style={{ fontWeight: 'bold', flex: 1, textAlign: 'right', whiteSpace: 'nowrap' }}>{shopConfig.name_2 || ''} : {shopConfig.phone_2 || ''}</div>
+          {shopConfig.logo && (
+            <div style={{ flex: 2, display: 'flex', justifyContent: 'center' }}>
+              <img src={shopConfig.logo} alt={`${shopConfig.shopName || 'Shop'} Logo`} style={{ width: '250px', height: 'auto', maxHeight: '90px', objectFit: 'contain' }} />
+            </div>
+          )}
+          <div style={{ fontWeight: 'bold', flex: 1, textAlign: 'right', whiteSpace: 'nowrap' }}>
+            {shopConfig.name_2 && shopConfig.phone_2 ? `${shopConfig.name_2} : ${shopConfig.phone_2}` : (shopConfig.phone_2 || shopConfig.name_2 || '')}
+          </div>
         </div>
 
         {/* Title */}
-        <div style={{ textAlign: 'center', marginTop: '-5px', marginBottom: '18px' }}>
-          <h1 style={{ margin: 0, fontSize: '40px', fontWeight: 'bold', color: '#1e3a8a' }}>{shopConfig.shopName || 'City Optical'}</h1>
+        <div style={{ textAlign: 'center', marginTop: shopConfig.logo ? '-5px' : '12px', marginBottom: '18px' }}>
+          <h1 style={{ margin: 0, fontSize: '40px', fontWeight: 'bold', color: '#1e3a8a' }}>{shopConfig.shopName || ''}</h1>
         </div>
         
         {/* Subtitle / Address Box */}
@@ -192,7 +197,7 @@ const CityPalaxeInvoice = React.forwardRef(({ order }, ref) => {
           <div>Thanks. Visit Again.</div>
         </div>
         <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div style={{ fontWeight: 'bold', marginBottom: '30px', fontSize: '15px' }}>For, {shopConfig.shopName || 'City Optical'}</div>
+          <div style={{ fontWeight: 'bold', marginBottom: '30px', fontSize: '15px' }}>For, {shopConfig.shopName || ''}</div>
         </div>
       </div>
       

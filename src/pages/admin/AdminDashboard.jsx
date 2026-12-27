@@ -8,6 +8,7 @@ import { Share } from '@capacitor/share';
 import EditOrderModal from '../../components/shared/EditOrderModal';
 import OrderDetailsModal from '../../components/shared/OrderDetailsModal';
 import ConfirmModal from '../../components/shared/ConfirmModal';
+import { shopConfig } from '../../config/shop';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({ customers: 0, orders: 0, revenue: 0, revenueOffline: 0, revenueOnline: 0, pendingReminders: 0, changes: { customers: '+0.00%', orders: '+0.00%', revenue: '+0.00%', pendingReminders: '+0.00%' } });
@@ -26,7 +27,7 @@ const AdminDashboard = () => {
       reader.onloadend = async () => {
         try {
           const base64data = reader.result.split(',')[1];
-          const fileName = `city_palace_backup_${new Date().toISOString().split('T')[0]}.json`;
+          const fileName = `${shopConfig.downloadPrefix || 'specs'}_backup_${new Date().toISOString().split('T')[0]}.json`;
           
           const savedFile = await Filesystem.writeFile({
             path: fileName,

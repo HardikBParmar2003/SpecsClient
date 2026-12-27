@@ -1,14 +1,24 @@
+import cityOpticalLogo from '../assets/city_palace_logo_cropped.jpeg';
+
 // export const shopConfig = {
 //   shopName: "Shivnetra Chashmaghar",
 //   shortName: "Shivnetra",
 //   email: "support@shivnetra.com",
 //   address: "Talaja Rd, opp. Ram Mantra Mandir Hospital, Sardar Nagar, Bhavnagar, Gujarat 364002",
+//   invoiceAddress: [
+//     "Shop no g-1 shiv shakti blessing near by nirmal plaza",
+//     "Sanskar mandal thi rammantra road, Bhavnagar 364002",
+//   ],
+//   invoiceAddressGu: [
+//     "શોપ નં: જી-૧, શિવ શક્તિ બ્લેસિંગ, નિર્મલ પ્લાઝા ની બાજુમા,",
+//     "સંસ્કાર મંડળ થી રામમંત્ર મંદિર રોડ, ભાવનગર - ૩૬૪૦૦૨",
+//   ],
 //   aboutText: "At Shivnetra Chashmaghar, we believe that the right pair of glasses isn't just an accessory - it's an expression of your personality.",
 //   heroImage: "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEJXuYZElxCxX3llHYovbVJbzoriWPvjI2TuIKXdeJW2HhjA7ocdo9PkWFuQBuwnXqUkMsRqgaJbykkvtP0NrR8VxGpYEyy5U0Qj8ds-LVqBhKnixRkLsXGMBQMaVvh6AVT6tdjVdyuyUu8=s1360-w1360-h1020-rw",
 //   downloadPrefix: "shivnetra",
 //   themeKey: "shivnetra-theme",
 //   phone: "+91 97377 61917",
-//   reminderShopName:"શિવનેત્ર ચશ્માઘર",
+//   reminderShopName: "શિવનેત્ર ચશ્માઘર",
 // };
 
 // export const shopConfig = {
@@ -67,4 +77,5 @@ export const shopConfig = {
   reminderShopName:"City Optical",
   name_1: "Faruk",
   name_2: "Aamir",
+  logo: cityOpticalLogo,
 };

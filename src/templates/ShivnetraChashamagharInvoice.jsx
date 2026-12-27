@@ -31,17 +31,21 @@ const ShivnetraChashamagharInvoice = React.forwardRef(({ order }, ref) => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: `3px solid ${primaryColor}`, paddingBottom: '20px', marginBottom: '30px' }}>
         <div>
           <h1 style={{ margin: 0, fontSize: '20px', color: accentColor, fontWeight: 'bold', letterSpacing: '0.5px', textTransform: 'uppercase' }}>{shopConfig.shopName}</h1>
-          {/* <p style={{ margin: '5px 0 0 0', fontSize: '16px', color: accentColor, fontWeight: 'bold', letterSpacing: '1px', textTransform: 'uppercase' }}>{shopConfig.shopName}</p> */}
-          <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>Shop no g-1 shiv shakti blessing near by nirmal plaza</p>
-          <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>Sanskar mandal thi rammantra road, Bhavnagar 364002</p>
-          <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>Mo: +91 97377 61917</p>
+          {(shopConfig.invoiceAddress || (shopConfig.address ? [shopConfig.address] : [])).map((line, idx) => (
+            <p key={idx} style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>{line}</p>
+          ))}
+          {shopConfig.phone && (
+            <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>Mo: {shopConfig.phone}</p>
+          )}
         </div>
         <div style={{ textAlign: 'right' }}>
-          <h1 style={{ margin: 0, fontSize: '20px', color: accentColor, fontWeight: 'bold', letterSpacing: '0.5px', textTransform: 'uppercase' }}>{shopConfig.reminderShopName}</h1>
-          {/* <p style={{ margin: '5px 0 0 0', fontSize: '16px', color: accentColor, fontWeight: 'bold', letterSpacing: '1px', textTransform: 'uppercase' }}>{shopConfig.shopName}</p> */}
-          <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>શોપ નં: જી-૧, શિવ શક્તિ બ્લેસિંગ, નિર્મલ પ્લાઝા ની બાજુમા,</p>
-          <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>સંસ્કાર મંડળ થી રામમંત્ર મંદિર રોડ, ભાવનગર - ૩૬૪૦૦૨</p>
-          <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>Mo: +91 97377 61917</p>
+          <h1 style={{ margin: 0, fontSize: '20px', color: accentColor, fontWeight: 'bold', letterSpacing: '0.5px', textTransform: 'uppercase' }}>{shopConfig.reminderShopName || shopConfig.shopName}</h1>
+          {(shopConfig.invoiceAddressGu || []).map((line, idx) => (
+            <p key={idx} style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>{line}</p>
+          ))}
+          {shopConfig.phone && (
+            <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#666' }}>Mo: {shopConfig.phone}</p>
+          )}
         </div>
       </div>
 
