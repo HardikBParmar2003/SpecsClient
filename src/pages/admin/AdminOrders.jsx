@@ -46,6 +46,7 @@ const AdminOrders = () => {
         return {
           id: o.id.toString(),
           customerName: o.customer_name || (user ? user.name : 'Unknown'),
+          user_id: o.user_id,
           customer_name: o.customer_name,
           mobile: user ? user.mobile : '',
           type: o.ord_type,

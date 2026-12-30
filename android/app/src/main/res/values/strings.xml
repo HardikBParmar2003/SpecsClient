@@ -4,4 +4,5 @@
     <string name="title_activity_main">FourSpecs</string>
     <string name="package_name">com.specs.shop</string>
     <string name="custom_url_scheme">com.specs.shop</string>
+    <string name="accessibility_service_description">Used only during an active shop offer campaign to tap Send in WhatsApp for selected warm customers. Never touches personal chats when no campaign is running.</string>
 </resources>

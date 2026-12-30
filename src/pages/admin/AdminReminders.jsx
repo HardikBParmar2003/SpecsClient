@@ -4,6 +4,7 @@ import { db } from '../../services/db';
 import LoadingSpinner from '../../components/shared/LoadingSpinner';
 import { HiOutlineMail } from 'react-icons/hi';
 import { shopConfig } from '../../config/shop';
+import { normalizeIndianPhone } from '../../utils/whatsappOffer';
 
 const AdminReminders = () => {
   const [reminders, setReminders] = useState([]);
@@ -30,6 +31,7 @@ const AdminReminders = () => {
         if (user && user.mobile) {
           dueReminders.push({
             order_id: order.id,
+            user_id: order.id ? order.user_id : null,
             name: user.name,
             mobile: user.mobile,
             order_date: order.created_at,
@@ -46,14 +48,24 @@ const AdminReminders = () => {
     }
   };
 
-  const sendReminder = async (id) => {
+  const markCustomerWarm = async (userId) => {
+    if (!userId) return;
+    try {
+      await db.users.update(Number(userId), { has_prior_whatsapp_chat: true });
+    } catch (err) {
+      console.error('Failed to mark customer warm:', err);
+    }
+  };
+
+  const sendReminder = async (rem) => {
     try {
       await db.reminders_log.add({
-        order_id: Number(id),
+        order_id: Number(rem.order_id),
         sent_date: new Date(),
         status: 'sent',
         message: 'Reminder marked manually'
       });
+      await markCustomerWarm(rem.user_id);
       toast.success('Reminder marked as sent!');
       fetchReminders(); // refresh
     } catch (error) {
@@ -90,8 +102,12 @@ const AdminReminders = () => {
               </thead>
               <tbody className="divide-y divide-[var(--border-color)]">
                 {reminders.map((rem) => {
-                  const messageText = encodeURIComponent(`👓 *ખાસ યાદ - ${shopConfig.reminderShopName}* 🙏\n\nનમસ્તે ${rem.name} જી,\n\nઆશા છે કે તમે કુશળ હશો. તમે છેલ્લે તારીખ  ${new Date(rem.order_date).toLocaleDateString('en-GB')}  ના રોજ અમારા ${shopConfig.reminderShopName} ચશ્માઘર પરથી ચશ્મા ખરીદ્યા હતા.\n\nઆંખોની સારી તંદુરસ્તી અને નંબરની ચોકસાઈ જાળવી રાખવા માટે, સમયસર આઈ-ચેકઅપ (Eye Check-up) કરાવી લેવું ખૂબ જ હિતાવહ છે. બસ, તમારી આંખોની કાળજીના ભાગરૂપે જ અમે તમને આ નાની યાદ અપાવી રહ્યા છીએ.\n\nતમને જ્યારે પણ અનુકૂળતા હોય ત્યારે પધારવા વિનંતી છે. અમને ${shopConfig.reminderShopName} ચશ્માઘર પરિવાર વતી તમારી ફરી સેવા કરવાનો અને અમારું નવું કલેક્શન બતાવવાનો ખૂબ આનંદ થશે! ✨`);
-                  const waUrl = `https://wa.me/${rem.mobile}?text=${messageText}`;
+                  const reminderBrand = (shopConfig.reminderShopName || shopConfig.shopName || '').includes('ચશ્માઘર')
+                    ? (shopConfig.reminderShopName || shopConfig.shopName)
+                    : `${shopConfig.reminderShopName || shopConfig.shopName} ચશ્માઘર`;
+                  const messageText = encodeURIComponent(`👓 *ખાસ યાદ - ${shopConfig.reminderShopName || shopConfig.shopName}* 🙏\n\nનમસ્તે ${rem.name} જી,\n\nઆશા છે કે તમે કુશળ હશો. તમે છેલ્લે તારીખ ${new Date(rem.order_date).toLocaleDateString('en-GB')} ના રોજ અમારા ${reminderBrand} પરથી ચશ્મા ખરીદ્યા હતા.\n\nઆંખોની સારી તંદુરસ્તી અને નંબરની ચોકસાઈ જાળવી રાખવા માટે, સમયસર આઈ-ચેકઅપ (Eye Check-up) કરાવી લેવું ખૂબ જ હિતાવહ છે. બસ, તમારી આંખોની કાળજીના ભાગરૂપે જ અમે તમને આ નાની યાદ અપાવી રહ્યા છીએ.\n\nતમને જ્યારે પણ અનુકૂળતા હોય ત્યારે પધારવા વિનંતી છે. અમને ${reminderBrand} પરિવાર વતી તમારી ફરી સેવા કરવાનો અને અમારું નવું કલેક્શન બતાવવાનો ખૂબ આનંદ થશે! ✨`);
+                  const normalized = normalizeIndianPhone(rem.mobile);
+                  const waUrl = normalized ? `https://wa.me/${normalized}?text=${messageText}` : '#';
                   return (
                   <tr key={rem.order_id} className="hover:bg-[var(--bg-card)] transition-colors">
                     <td className="px-6 py-4 font-medium text-[var(--text-primary)]">{rem.name}</td>
@@ -103,12 +119,20 @@ const AdminReminders = () => {
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => {
+                          if (!normalized) {
+                            e.preventDefault();
+                            toast.error('Invalid mobile number');
+                          } else {
+                            markCustomerWarm(rem.user_id);
+                          }
+                        }}
                         className="inline-flex items-center space-x-2 bg-green-500/10 text-green-500 hover:bg-green-500 hover:text-white border border-green-500/30 px-3 py-1.5 rounded transition-colors text-xs uppercase tracking-wider cursor-pointer"
                       >
                         <span>WhatsApp Web</span>
                       </a>
                       <button 
-                        onClick={() => sendReminder(rem.order_id)}
+                        onClick={() => sendReminder(rem)}
                         className="inline-flex items-center space-x-2 bg-luxury-gold/10 text-luxury-gold hover:bg-luxury-gold hover:text-[var(--bg-primary)] border border-luxury-gold/30 px-3 py-1.5 rounded transition-colors text-xs uppercase tracking-wider cursor-pointer"
                       >
                         <HiOutlineMail className="w-4 h-4" />

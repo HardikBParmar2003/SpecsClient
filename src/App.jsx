@@ -25,6 +25,7 @@ import AdminOrders from './pages/admin/AdminOrders';
 import AdminReminders from './pages/admin/AdminReminders';
 import AdminRevenue from './pages/admin/AdminRevenue';
 import AdminExpenses from './pages/admin/AdminExpenses';
+import AdminOffers from './pages/admin/AdminOffers';
 
 function App() {
   const navigate = useNavigate();
@@ -117,6 +118,11 @@ function App() {
       <Route path="/admin/expenses" element={
         <ProtectedRoute requireAdmin={true}>
           <AdminLayout><AdminExpenses /></AdminLayout>
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/offers" element={
+        <ProtectedRoute requireAdmin={true}>
+          <AdminLayout><AdminOffers /></AdminLayout>
         </ProtectedRoute>
       } />
     </Routes>

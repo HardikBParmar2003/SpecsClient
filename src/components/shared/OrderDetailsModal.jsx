@@ -3,10 +3,21 @@ import { HiX, HiOutlinePencil, HiOutlineDownload, HiOutlineShare } from 'react-i
 import PdfGenerator from '../../templates/PdfGenerator';
 import toast from 'react-hot-toast';
 import { shopConfig } from '../../config/shop';
+import { db } from '../../services/db';
 
 const OrderDetailsModal = ({ order, onClose, onEdit }) => {
   const pdfRef = useRef();
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+
+  const markCustomerWarm = async () => {
+    const userId = Number(order?.user_id || order?.user?.id);
+    if (!userId) return;
+    try {
+      await db.users.update(userId, { has_prior_whatsapp_chat: true });
+    } catch (err) {
+      console.error('Failed to mark customer warm:', err);
+    }
+  };
 
   const handleDownloadPdf = async () => {
     if (pdfRef.current) {
@@ -14,6 +25,7 @@ const OrderDetailsModal = ({ order, onClose, onEdit }) => {
       const toastId = toast.loading('Generating PDF...');
       const result = await pdfRef.current.generatePdf();
       if (result.success) {
+        await markCustomerWarm();
         toast.success('PDF ready to save or share!', { id: toastId, duration: 4000 });
       } else {
         toast.error('Failed to generate PDF', { id: toastId });
@@ -58,7 +70,7 @@ const OrderDetailsModal = ({ order, onClose, onEdit }) => {
     }).join(', ');
   }
   
-  const messageText = encodeURIComponent(`✨ Welcome to ${shopConfig.shopName}! ✨\n\nHello M/s ${customerNameStr},\nThank you for shopping with us! Here are your order details:\n\n👓 Items: ${itemsText}\n💰 Total Price: ₹${finalTotal.toFixed(2)}\n💳 Advance Paid: ₹${totalAdvance.toFixed(2)}\n⏳ Balance Due: ₹${balance.toFixed(2)}\n\nWe appreciate your business. Please do visit again! 🙏😊`);
+  const messageText = encodeURIComponent(`✨ Welcome to ${shopConfig.shopName}! ✨\n\nHello M/s ${customerNameStr},\nThank you for shopping with us! Here are your order details:\n\n👓 Items: ${itemsText}\n💰 Total Price: ₹${finalTotal.toFixed(2)}\n💳 Advance Paid: ₹${totalAdvance.toFixed(2)}\n⏳ Balance Due: ₹${balance.toFixed(2)}\n\nWe appreciate your business. Please do visit again! 🙏😊\n\nReply OK to confirm. Save this number for offers & reminders.`);
   
   const whatsappUrl = formattedPhone ? `https://wa.me/${formattedPhone}?text=${messageText}` : '#';
 
@@ -91,7 +103,7 @@ const OrderDetailsModal = ({ order, onClose, onEdit }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={(e) => { if (!formattedPhone) { e.preventDefault(); toast.error('Mobile number not found'); } }}
+              onClick={(e) => { if (!formattedPhone) { e.preventDefault(); toast.error('Mobile number not found'); } else { markCustomerWarm(); } }}
               className="flex-1 sm:flex-none justify-center text-green-500 hover:text-green-400 transition-colors cursor-pointer text-xs uppercase tracking-widest font-semibold flex items-center gap-1 bg-green-500/10 px-3 py-2 rounded-md leading-none"
               title="Share on WhatsApp Web"
             >
@@ -151,7 +163,11 @@ const OrderDetailsModal = ({ order, onClose, onEdit }) => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-[var(--border-color)]">
+            <div className="mt-4 px-3 py-2 rounded-lg bg-green-500/10 border border-green-500/20 text-xs text-green-400">
+              Tip: Ask customer to reply <strong>OK</strong> on WhatsApp to save this number for offers &amp; reminders.
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-[var(--border-color)]">
               <div>
                 <span className="text-[var(--text-muted)] text-xs uppercase tracking-widest block mb-1">Payment Method</span>
                 <span className="text-[var(--text-primary)] text-sm font-medium uppercase">{order.pay_method || '-'}</span>

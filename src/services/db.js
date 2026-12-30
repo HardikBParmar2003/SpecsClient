@@ -19,6 +19,23 @@ db.version(2).stores({
   expenses: '++id, date'
 });
 
+// Version 3: WhatsApp Offers & Bulk Broadcast tables (non-destructive upgrade from v2)
+db.version(3).stores({
+  users: '++id, email, mobile, role',
+  products: '++id, sku, brand, is_active',
+  cart_items: '++id, user_id, product_id, [user_id+product_id]',
+  orders: '++id, user_id, status, pay_status, reminder_date',
+  order_items: '++id, order_id, product_id',
+  eye_prescriptions: '++id, user_id, order_id',
+  reminders_log: '++id, user_id, order_id, status, scheduled_date',
+  parties: '++id, name, phone',
+  purchases: '++id, party_id, date',
+  expenses: '++id, date',
+  offer_campaigns: '++id, status, mode, created_at',
+  offer_recipients: '++id, campaign_id, customer_id, status, [campaign_id+status]',
+  daily_send_log: 'date'
+});
+
 // Helper function to seed an initial admin user if the database is empty
 export const initializeDatabase = async () => {
   const adminExists = await db.users.where({ email: 'admin@gmail.com' }).first();

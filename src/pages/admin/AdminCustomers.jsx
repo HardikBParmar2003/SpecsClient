@@ -82,6 +82,7 @@ const AdminCustomers = () => {
         name: selectedCustomer.name,
         mobile: selectedCustomer.mobile,
         email: selectedCustomer.email,
+        offers_opt_out: !!selectedCustomer.offers_opt_out,
         updated_at: new Date()
       });
       toast.success('Customer updated successfully');
@@ -181,7 +182,9 @@ const AdminCustomers = () => {
               <tbody className="divide-y divide-[var(--border-color)]">
                 {customers.map((c) => (
                   <tr key={c.id} className="hover:bg-[var(--bg-card-hover)] transition-colors group">
-                    <td className="px-6 py-4 font-medium text-[var(--text-primary)]">{c.name}</td>
+                    <td className="px-6 py-4 font-medium text-[var(--text-primary)]">
+                      {c.name}
+                    </td>
                     <td className="px-6 py-4">
                       {c.mobile}<br/>
                       <span className="text-xs text-[var(--text-muted)]">{c.email || 'No email'}</span>
@@ -256,6 +259,18 @@ const AdminCustomers = () => {
                   <label className="block text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-2">Email Address</label>
                   <input type="email" value={selectedCustomer.email || ''} onChange={e => setSelectedCustomer({...selectedCustomer, email: e.target.value})} className="w-full bg-[var(--input-bg)] border border-[var(--input-border)] rounded px-4 py-2 text-[var(--text-primary)] focus:border-luxury-gold focus:outline-none transition-colors" />
                 </div>
+                <label className="flex items-center gap-3 p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={!!selectedCustomer.offers_opt_out}
+                    onChange={e => setSelectedCustomer({ ...selectedCustomer, offers_opt_out: e.target.checked })}
+                    className="w-4 h-4 accent-[#d4af37]"
+                  />
+                  <div>
+                    <div className="text-sm text-[var(--text-primary)] font-medium">Offers Opt-Out (STOP)</div>
+                    <div className="text-xs text-[var(--text-muted)]">Exclude this customer from promotional WhatsApp offer campaigns</div>
+                  </div>
+                </label>
               </div>
               <div className="pt-8 flex justify-end">
                 <button type="submit" className="bg-luxury-gold text-black px-6 py-2 rounded uppercase tracking-widest text-sm font-medium hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-colors duration-300 shadow-[0_0_15px_rgba(212,175,55,0.2)] cursor-pointer">
